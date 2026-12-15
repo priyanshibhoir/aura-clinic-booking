@@ -1,0 +1,222 @@
+@'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Glow Dental & Aesthetics</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="demo-banner">
+    Concept Demo Website &bull; Built for Clinics, Salons &amp; Wellness Studios &bull;
+    <a href="/admin">Open Owner Admin Panel &rarr;</a>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">Aura<span>Glow</span></a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#specialists">Specialists</a>
+        <a href="#book">Book Visit</a>
+        <a href="/admin" class="nav-admin-link">Admin Login</a>
+      </nav>
+      <a href="#book" class="btn btn-primary btn-sm">Book Appointment</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge">4.9 &#9733; Rated Clinic (420+ Verified Patients)</span>
+        <h1>Precision Dental Care &amp; Clinical Skin Aesthetics</h1>
+        <p>
+          Painless laser dentistry, invisible aligners, and dermatologist-led skin treatments.
+          Book your preferred slot online in under 30 seconds.
+        </p>
+        <div class="hero-actions">
+          <a href="#book" class="btn btn-primary">Book Slot Online</a>
+          <a href="https://wa.me/910000000000" target="_blank" rel="noopener" class="btn btn-whatsapp">
+            Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <h3>Clinic Hours &amp; Quick Info</h3>
+          <span class="status-pill">Open Today</span>
+        </div>
+        <ul class="info-list">
+          <li><strong>Mon – Sat:</strong> 10:00 AM – 8:30 PM</li>
+          <li><strong>Sunday:</strong> 11:00 AM – 4:00 PM</li>
+          <li><strong>Location:</strong> 2nd Floor, Lotus Plaza, MG Road</li>
+          <li><strong>Phone:</strong> +91 00000 00000</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Treatments &amp; Transparent Pricing</h2>
+        <p>Click any treatment card to select it in the booking form below.</p>
+      </div>
+      <div class="cards-grid">
+        <article class="card service-card" onclick="pickService('Laser Teeth Whitening')">
+          <span class="card-tag">Dental</span>
+          <h3>Laser Teeth Whitening</h3>
+          <p>Single-sitting enamel-safe whitening for up to 6 shades brighter results.</p>
+          <div class="card-footer">
+            <span class="price">&#8377;3,500</span>
+            <button type="button" class="select-service-btn">Select &rarr;</button>
+          </div>
+        </article>
+
+        <article class="card service-card" onclick="pickService('Invisible Aligners Consultation')">
+          <span class="card-tag">Orthodontics</span>
+          <h3>Invisible Aligners Scan</h3>
+          <p>3D digital smile scan and custom clear aligner treatment roadmap.</p>
+          <div class="card-footer">
+            <span class="price">&#8377;999</span>
+            <button type="button" class="select-service-btn">Select &rarr;</button>
+          </div>
+        </article>
+
+        <article class="card service-card" onclick="pickService('HydraFacial & Glow Therapy')">
+          <span class="card-tag">Aesthetics</span>
+          <h3>HydraFacial &amp; Glow Therapy</h3>
+          <p>Deep pore extraction, hydration infusion, and LED rejuvenation.</p>
+          <div class="card-footer">
+            <span class="price">&#8377;2,800</span>
+            <button type="button" class="select-service-btn">Select &rarr;</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="section">
+    <div class="container booking-grid">
+      <div class="booking-copy">
+        <span class="badge">Live Database Booking</span>
+        <h2>Reserve Your Appointment</h2>
+        <p>Submit a booking below and view it live in the <a href="/admin">Owner Admin Panel</a> (passcode: <code>admin123</code>).</p>
+      </div>
+
+      <div class="card form-card">
+        <form id="bookingForm" onsubmit="submitBooking(event)">
+          <div class="form-group">
+            <label for="patientName">Full Name *</label>
+            <input type="text" id="patientName" placeholder="e.g., Rohan Sharma" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone / WhatsApp *</label>
+              <input type="tel" id="phone" placeholder="e.g., +91 98765 43210" required />
+            </div>
+            <div class="form-group">
+              <label for="serviceSelect">Treatment *</label>
+              <select id="serviceSelect" required>
+                <option value="">Choose a service...</option>
+                <option value="Laser Teeth Whitening">Laser Teeth Whitening (&#8377;3,500)</option>
+                <option value="Invisible Aligners Consultation">Invisible Aligners Scan (&#8377;999)</option>
+                <option value="HydraFacial & Glow Therapy">HydraFacial &amp; Glow Therapy (&#8377;2,800)</option>
+                <option value="Painless Root Canal & Crown">Painless Root Canal (&#8377;4,500)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="preferredDate">Preferred Date *</label>
+              <input type="date" id="preferredDate" required />
+            </div>
+            <div class="form-group">
+              <label for="preferredTime">Time Slot *</label>
+              <select id="preferredTime" required>
+                <option value="">Select slot...</option>
+                <option value="10:30 AM">10:30 AM</option>
+                <option value="12:00 PM">12:00 PM</option>
+                <option value="02:30 PM">02:30 PM</option>
+                <option value="04:30 PM">04:30 PM</option>
+                <option value="06:30 PM">06:30 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Optional Notes</label>
+            <textarea id="notes" rows="2" placeholder="Any specific concern..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+            Confirm Appointment Slot
+          </button>
+        </form>
+
+        <div id="bookingConfirmation" class="confirmation-box hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const preferredDate = document.getElementById("preferredDate");
+    if (preferredDate) {
+      const today = new Date().toISOString().split("T")[0];
+      preferredDate.min = today;
+      preferredDate.value = today;
+    }
+
+    function pickService(name) {
+      document.getElementById("serviceSelect").value = name;
+      document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function submitBooking(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const box = document.getElementById("bookingConfirmation");
+      btn.disabled = true;
+      btn.textContent = "Reserving Slot...";
+
+      const payload = {
+        patient_name: document.getElementById("patientName").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        service: document.getElementById("serviceSelect").value,
+        preferred_date: document.getElementById("preferredDate").value,
+        preferred_time: document.getElementById("preferredTime").value,
+        notes: document.getElementById("notes").value.trim(),
+      };
+
+      try {
+        const res = await fetch("/api/appointments", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert("Error: " + JSON.stringify(data));
+          return;
+        }
+        box.innerHTML =
+          "<strong>Booking Confirmed! ID: " + data.booking_id + "</strong><br/>" +
+          "Slot reserved for <b>" + data.appointment.patient_name + "</b> (" + data.appointment.service + ").<br/>" +
+          '<a href="/admin" style="font-weight:700;color:#0f766e;">Open Owner Admin Panel &rarr;</a>';
+        box.classList.remove("hidden");
+        document.getElementById("bookingForm").reset();
+        preferredDate.value = new Date().toISOString().split("T")[0];
+      } catch (err) {
+        alert("Failed: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Confirm Appointment Slot";
+      }
+    }
+  </script>
+</body>
+</html>

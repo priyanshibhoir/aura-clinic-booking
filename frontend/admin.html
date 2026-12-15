@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Admin Dashboard | Aura Glow Clinic</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="admin-body">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand">Aura<span>Glow</span> <small class="admin-badge">Admin</small></a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-outline btn-sm">&larr; Back to Live Site</a>
+        <button type="button" id="logoutBtn" class="btn btn-sm btn-danger hidden">Lock Panel</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-container">
+    <!-- Passcode Gate -->
+    <div id="loginGate" class="card login-card">
+      <span class="badge">Staff &amp; Owner Access</span>
+      <h2>Clinic Appointment Dashboard</h2>
+      <p>Enter the owner passcode to view and manage live patient bookings.</p>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminCodeInput">Admin Passcode</label>
+          <input type="password" id="adminCodeInput" placeholder="Enter passcode (demo: admin123)" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Unlock Dashboard</button>
+      </form>
+      <p id="loginError" class="error-text hidden"></p>
+      <p class="hint-text">Demo Passcode: <code>admin123</code></p>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div id="dashboardContent" class="hidden">
+      <div class="dash-header">
+        <div>
+          <h1>Appointment Bookings</h1>
+          <p>Manage incoming requests, confirm time slots, or mark visits completed.</p>
+        </div>
+        <button type="button" id="refreshBtn" class="btn btn-outline">Refresh List</button>
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="stats-row">
+        <div class="card stat-box">
+          <span class="stat-label">Total Bookings</span>
+          <strong id="statTotal">0</strong>
+        </div>
+        <div class="card stat-box">
+          <span class="stat-label">Pending Approval</span>
+          <strong id="statPending" class="text-amber">0</strong>
+        </div>
+        <div class="card stat-box">
+          <span class="stat-label">Confirmed Slots</span>
+          <strong id="statConfirmed" class="text-teal">0</strong>
+        </div>
+        <div class="card stat-box">
+          <span class="stat-label">Completed Visits</span>
+          <strong id="statCompleted" class="text-green">0</strong>
+        </div>
+      </div>
+
+      <!-- Bookings Table -->
+      <div class="card table-card">
+        <div class="table-responsive">
+          <table class="bookings-table">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Patient</th>
+                <th>Phone</th>
+                <th>Service</th>
+                <th>Date &amp; Time</th>
+                <th>Notes</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTableBody">
+              <tr>
+                <td colspan="8" class="empty-cell">Loading appointments...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
