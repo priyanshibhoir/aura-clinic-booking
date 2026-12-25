@@ -1,11 +1,48 @@
-﻿@'
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aura Glow Dental & Aesthetics</title>
-  <link rel="stylesheet" href="/static/style.css?v=2" />
+  <title>Aura Glow Dental &amp; Aesthetics</title>
+  <link rel="stylesheet" href="/static/style.css?v=5" />
+  <style>
+    * { box-sizing: border-box; }
+    body { overflow-x: hidden; }
+    @media (max-width: 820px) {
+      .nav-inner {
+        height: auto !important;
+        padding: 12px 0 !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+      }
+      .nav-links {
+        display: none !important;
+      }
+      .hero {
+        padding: 36px 0 !important;
+      }
+      .hero-grid,
+      .cards-grid,
+      .booking-grid,
+      .form-row {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+      }
+      .hero h1 {
+        font-size: 1.85rem !important;
+        line-height: 1.25 !important;
+      }
+      .hero-actions {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+      }
+      .hero-actions .btn {
+        width: 100% !important;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="demo-banner">
@@ -18,11 +55,13 @@
       <a href="#" class="brand">Aura<span>Glow</span></a>
       <nav class="nav-links">
         <a href="#services">Services</a>
-        <a href="#specialists">Specialists</a>
         <a href="#book">Book Visit</a>
         <a href="/admin" class="nav-admin-link">Admin Login</a>
       </nav>
-      <a href="#book" class="btn btn-primary btn-sm">Book Appointment</a>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a href="/admin" class="btn btn-outline btn-sm">Admin</a>
+        <a href="#book" class="btn btn-primary btn-sm">Book Slot</a>
+      </div>
     </div>
   </header>
 
@@ -49,8 +88,8 @@
           <span class="status-pill">Open Today</span>
         </div>
         <ul class="info-list">
-          <li><strong>Mon â€“ Sat:</strong> 10:00 AM â€“ 8:30 PM</li>
-          <li><strong>Sunday:</strong> 11:00 AM â€“ 4:00 PM</li>
+          <li><strong>Mon - Sat:</strong> 10:00 AM - 8:30 PM</li>
+          <li><strong>Sunday:</strong> 11:00 AM - 4:00 PM</li>
           <li><strong>Location:</strong> 2nd Floor, Lotus Plaza, MG Road</li>
           <li><strong>Phone:</strong> +91 00000 00000</li>
         </ul>
@@ -203,8 +242,9 @@
           alert("Error: " + JSON.stringify(data));
           return;
         }
+        const displayId = data.booking_id || ("AG-" + (1000 + (data.appointment?.id || 1)));
         box.innerHTML =
-          "<strong>Booking Confirmed! ID: " + data.booking_id + "</strong><br/>" +
+          "<strong>Booking Confirmed! ID: " + displayId + "</strong><br/>" +
           "Slot reserved for <b>" + data.appointment.patient_name + "</b> (" + data.appointment.service + ").<br/>" +
           '<a href="/admin" style="font-weight:700;color:#0f766e;">Open Owner Admin Panel &rarr;</a>';
         box.classList.remove("hidden");

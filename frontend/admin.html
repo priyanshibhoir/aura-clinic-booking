@@ -184,7 +184,7 @@
         }
         tbody.innerHTML = items.map(item => `
           <tr>
-            <td><strong>${item.booking_id}</strong></td>
+            <td><strong>${item.booking_id || ("AG-" + (1000 + item.id))}</strong></td>
             <td>${item.patient_name}</td>
             <td>${item.phone}</td>
             <td>${item.service}</td>
