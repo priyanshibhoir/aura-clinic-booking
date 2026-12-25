@@ -4,9 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Owner Admin Dashboard | Aura Glow Clinic</title>
-  <link rel="stylesheet" href="/static/style.css?v=3" />
+  <link rel="stylesheet" href="/static/style.css?v=4" />
   <style>
-    /* Guaranteed Mobile & Table Fix */
     * { box-sizing: border-box; }
     body { overflow-x: hidden; }
     .nav-inner {
@@ -60,18 +59,17 @@
       <a href="/" class="brand">Aura<span>Glow</span> <small class="admin-badge">Admin</small></a>
       <div class="nav-actions">
         <a href="/" class="btn btn-outline btn-sm">&larr; Back to Live Site</a>
-        <button type="button" id="logoutBtn" class="btn btn-sm btn-danger hidden">Lock Panel</button>
+        <button type="button" id="logoutBtn" class="btn btn-sm btn-danger hidden" onclick="lockAdmin()">Lock Panel</button>
       </div>
     </div>
   </header>
 
   <main class="container admin-container">
-    <!-- Passcode Gate -->
     <div id="loginGate" class="card login-card">
       <span class="badge">Staff &amp; Owner Access</span>
       <h2>Clinic Appointment Dashboard</h2>
       <p>Enter the owner passcode to view and manage live patient bookings.</p>
-      <form id="adminLoginForm">
+      <form onsubmit="unlockAdmin(event)">
         <div class="form-group">
           <label for="adminCodeInput">Admin Passcode</label>
           <input type="password" id="adminCodeInput" placeholder="Enter passcode (demo: admin123)" required />
@@ -82,17 +80,15 @@
       <p class="hint-text">Demo Passcode: <code>admin123</code></p>
     </div>
 
-    <!-- Dashboard Content -->
     <div id="dashboardContent" class="hidden">
       <div class="dash-header">
         <div>
           <h1>Appointment Bookings</h1>
           <p>Manage incoming requests, confirm time slots, or mark visits completed.</p>
         </div>
-        <button type="button" id="refreshBtn" class="btn btn-outline">Refresh List</button>
+        <button type="button" class="btn btn-outline" onclick="loadBookings(adminCode)">Refresh List</button>
       </div>
 
-      <!-- Summary Stats -->
       <div class="stats-row">
         <div class="card stat-box">
           <span class="stat-label">Total Bookings</span>
@@ -112,7 +108,6 @@
         </div>
       </div>
 
-      <!-- Bookings Table -->
       <div class="card table-card">
         <div class="table-responsive">
           <table class="bookings-table">
@@ -129,9 +124,7 @@
               </tr>
             </thead>
             <tbody id="bookingsTableBody">
-              <tr>
-                <td colspan="8" class="empty-cell">Loading appointments...</td>
-              </tr>
+              <tr><td colspan="8" class="empty-cell">Loading appointments...</td></tr>
             </tbody>
           </table>
         </div>
@@ -139,6 +132,97 @@
     </div>
   </main>
 
-  <script src="/static/app.js"></script>
+  <script>
+    let adminCode = sessionStorage.getItem("aura_admin_code") || "";
+
+    if (adminCode) {
+      loadBookings(adminCode);
+    }
+
+    async function unlockAdmin(e) {
+      e.preventDefault();
+      const code = document.getElementById("adminCodeInput").value.trim();
+      await loadBookings(code);
+    }
+
+    function lockAdmin() {
+      sessionStorage.removeItem("aura_admin_code");
+      adminCode = "";
+      document.getElementById("dashboardContent").classList.add("hidden");
+      document.getElementById("logoutBtn").classList.add("hidden");
+      document.getElementById("loginGate").classList.remove("hidden");
+    }
+
+    async function loadBookings(code) {
+      const errEl = document.getElementById("loginError");
+      try {
+        const res = await fetch("/api/admin/appointments", {
+          headers: { "X-Admin-Code": code },
+        });
+        if (res.status === 401) {
+          errEl.textContent = "Invalid passcode. Use demo passcode: admin123";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        adminCode = code;
+        sessionStorage.setItem("aura_admin_code", code);
+        errEl.classList.add("hidden");
+        document.getElementById("loginGate").classList.add("hidden");
+        document.getElementById("dashboardContent").classList.remove("hidden");
+        document.getElementById("logoutBtn").classList.remove("hidden");
+
+        const items = await res.json();
+        document.getElementById("statTotal").textContent = items.length;
+        document.getElementById("statPending").textContent = items.filter(i => i.status === "Pending").length;
+        document.getElementById("statConfirmed").textContent = items.filter(i => i.status === "Confirmed").length;
+        document.getElementById("statCompleted").textContent = items.filter(i => i.status === "Completed").length;
+
+        const tbody = document.getElementById("bookingsTableBody");
+        if (!items.length) {
+          tbody.innerHTML = '<tr><td colspan="8" class="empty-cell">No bookings yet. Go to the home page and book a test appointment!</td></tr>';
+          return;
+        }
+        tbody.innerHTML = items.map(item => `
+          <tr>
+            <td><strong>${item.booking_id}</strong></td>
+            <td>${item.patient_name}</td>
+            <td>${item.phone}</td>
+            <td>${item.service}</td>
+            <td>${item.preferred_date}<br/><small>${item.preferred_time}</small></td>
+            <td>${item.notes || "-"}</td>
+            <td>
+              <select onchange="updateStatus(${item.id}, this.value)" style="padding:5px;width:auto;">
+                <option value="Pending" ${item.status === "Pending" ? "selected" : ""}>Pending</option>
+                <option value="Confirmed" ${item.status === "Confirmed" ? "selected" : ""}>Confirmed</option>
+                <option value="Completed" ${item.status === "Completed" ? "selected" : ""}>Completed</option>
+              </select>
+            </td>
+            <td>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteBooking(${item.id})">Delete</button>
+            </td>
+          </tr>
+        `).join("");
+      } catch (err) {
+        alert("Connection error: " + err.message);
+      }
+    }
+
+    async function updateStatus(id, status) {
+      await fetch("/api/admin/appointments/" + id, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", "X-Admin-Code": adminCode },
+        body: JSON.stringify({ status }),
+      });
+      loadBookings(adminCode);
+    }
+
+    async function deleteBooking(id) {
+      await fetch("/api/admin/appointments/" + id, {
+        method: "DELETE",
+        headers: { "X-Admin-Code": adminCode },
+      });
+      loadBookings(adminCode);
+    }
+  </script>
 </body>
 </html>
